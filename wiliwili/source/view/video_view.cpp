@@ -1595,7 +1595,12 @@ void VideoView::registerMpvEvent() {
                 if (fabs(mpvCore->video_speed - 1) < 1e-5) {
                     this->videoSpeed->setText("wiliwili/player/speed"_i18n);
                 } else {
-                    this->videoSpeed->setText(fmt::format("{}x", mpvCore->video_speed));
+                    const double speed = mpvCore->video_speed;
+                    if (std::abs(speed - std::round(speed)) < 1e-5) {
+                        this->videoSpeed->setText(fmt::format("{:.0f}x", speed));
+                    } else {
+                        this->videoSpeed->setText(fmt::format("{:.2f}x", speed));
+                    }
                 }
                 break;
             case MpvEventEnum::END_OF_FILE:
